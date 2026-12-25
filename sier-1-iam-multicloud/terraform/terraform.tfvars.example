@@ -1,0 +1,27 @@
+# Copy to terraform.tfvars and replace every <placeholder>. Never commit terraform.tfvars.
+
+entra_tenant_id = "<entra-tenant-id>"
+entra_domain    = "<your-verified-domain>"
+
+azure_subscription_id = "<azure-subscription-id>" # Subscription 900: agents get Reader here
+
+aws_account_id        = "<aws-account-id>"
+aws_sso_instance_arn  = "arn:aws:sso:::instance/<sso-instance-id>"
+aws_identity_store_id = "<identity-store-id>"
+aws_access_portal_url = "https://<sso-instance-id>.portal.us-east-1.app.aws"
+
+gcp_org_id     = "<gcp-org-id>"
+gcp_project_id = "<gcp-project-id>"
+gcp_enabled    = false # true needs roles/iam.workforcePoolAdmin on the GCP org
+
+# --- Phase 2: paste from the AWS console (see README) ---
+# aws_saml_entity_id = "https://us-east-1.signin.aws.amazon.com/platform/saml/<identity-store-id>"
+# aws_saml_acs_url   = "https://us-east-1.signin.aws.amazon.com/platform/saml/acs/xxxxxxxx-..."
+# aws_saml_acs_url_dualstack = "https://us-east-1.sso.signin.aws/platform/saml/acs/xxxxxxxx-..."
+
+# --- Phase 3: SCIM. Put the token in an env var, not here: $env:TF_VAR_aws_scim_token = "..." ---
+# aws_scim_endpoint        = "https://scim.us-east-1.amazonaws.com/xxxxxxxx/scim/v2"
+# aws_scim_job_template_id = "<from README step>"
+
+# --- Phase 4: after the groups show up in AWS IAM Identity Center ---
+# aws_groups_synced = true

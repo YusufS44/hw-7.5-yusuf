@@ -1,0 +1,5 @@
+first_name,last_name,username,access
+IAM,Homework,iam.homework,readonly
+Ada,Lovelace,ada.lovelace,readonly
+Grace,Hopper,grace.hopper,readonly
+Alan,Turing,alan.turing,poweruser
