@@ -1,0 +1,29 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy to terraform.tfvars and edit. DO NOT commit terraform.tfvars with a real
+# password. Best practice: leave user_password OUT of this file and instead run
+#   export TF_VAR_user_password='<strong-password>'   (macOS/Linux/Git Bash)
+#   $env:TF_VAR_user_password='<strong-password>'     (PowerShell)
+
+tenant_id = "YOUR-TENANT-ID"
+domain    = "your-domain.com" # must be verified in your Entra tenant
+
+# One entry per person. The label is the username, without the @domain part.
+# Copy the block to add more people; every label must be different.
+users = {
+  "test.user1" = {
+    display_name = "Test User 1"
+    given_name   = "Test"
+    surname      = "User1"
+  }
+}
+
+# Prefer the TF_VAR_user_password env var over uncommenting this:
+# user_password = "REPLACE-with-a-strong-password"
+
+force_password_change = false
+
+# Required: object ID of the Entra group that every user joins.
+# Only the first group in the list is used.
+group_object_ids = ["YOUR-GROUP-OBJECT-ID"]
