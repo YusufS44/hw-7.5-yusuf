@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year's Countdown 2027</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 28px;
+         padding: 24px; box-sizing: border-box; text-align: center;
+         background: #101a33; color: #fff; font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); color: #ffd36b; }
+  #clock { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+  #clock b { display: block; font-size: clamp(2.5rem, 9vw, 5rem); font-variant-numeric: tabular-nums; }
+  #user { margin: 0; font-size: 1.2rem; }
+</style>
+</head>
+<body>
+  <h1 id="title">Countdown to 2027</h1>
+  <div id="clock">
+    <div><b id="d">0</b>days</div>
+    <div><b id="h">0</b>hours</div>
+    <div><b id="m">0</b>minutes</div>
+    <div><b id="s">0</b>seconds</div>
+  </div>
+  <p id="user">Checking who is signed in…</p>
+<script>
+  const midnight = new Date(2027, 0, 1);
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+
+  function tick() {
+    const left = Math.max(0, Math.floor((midnight - Date.now()) / 1000));
+    set("d", Math.floor(left / 86400));
+    set("h", Math.floor(left / 3600) % 24);
+    set("m", Math.floor(left / 60) % 60);
+    set("s", left % 60);
+    if (left === 0) set("title", "Happy New Year 2027!");
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Azure's sign-in feature provides /.auth/me, which describes the current user.
+  fetch("/.auth/me")
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(([login]) => {
+      const claim = type => (login.user_claims.find(c => c.typ === type) || {}).val;
+      const name = claim("name");
+      const account = claim("preferred_username") || login.user_id;
+      set("user", "Signed in as " + (name ? name + " (" + account + ")" : account));
+    })
+    .catch(() => set("user", "Could not read the signed-in user."));
+</script>
+</body>
+</html>
